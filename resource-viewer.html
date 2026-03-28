@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindra IAS Academy | {title}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --doc-bg: #f5f5f5;
+            --page-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        body { background: var(--doc-bg); padding: 40px 20px; }
+        .doc-container { max-width: 900px; margin: 0 auto; }
+        .page {
+            background: white;
+            box-shadow: var(--page-shadow);
+            margin-bottom: 40px;
+            padding: 2cm 2.5cm;
+            min-height: 29.7cm; /* A4 aspect */
+            position: relative;
+            transform-origin: top center;
+            transition: transform 0.3s ease;
+        }
+        .page:hover { transform: scale(1.02); }
+        .page-header { border-bottom: 2px solid var(--primary-color); padding-bottom: 10px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo-small { color: var(--primary-color); font-weight: 800; font-size: 1rem; }
+        .page-footer { border-top: 1px solid #eee; padding-top: 10px; position: absolute; bottom: 1cm; left: 2.5cm; right: 2.5cm; font-size: 0.8rem; color: #999; text-align: center; }
+        .page-number { font-weight: 600; }
+        .doc-title { font-size: 2.2rem; margin-bottom: 1.5rem; text-align: center; color: var(--secondary-color); font-family: var(--font-heading); }
+        .doc-subtitle { font-size: 1.2rem; color: var(--text-muted); text-align: center; margin-bottom: 3rem; }
+        .content-block { margin-bottom: 25px; line-height: 1.8; color: #333; }
+        .sub-heading { font-weight: 700; color: var(--primary-color); font-size: 1.1rem; margin-bottom: 8px; }
+        .watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-45deg); font-size: 8rem; color: rgba(15, 123, 108, 0.03); font-weight: 900; pointer-events: none; white-space: nowrap;}
+        .tools-bar { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 1000; }
+        .tool-btn { width: 50px; height: 50px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow-lg); transition: var(--transition); border: none; }
+        .tool-btn:hover { background: var(--primary-hover); transform: translateY(-3px); }
+        @media (max-width: 768px) { .page { padding: 1.5cm; min-height: auto; } }
+    </style>
+</head>
+<body>
+    <div class="tools-bar">
+        <button class="tool-btn" onclick="window.print()" title="Download PDF"><i class="ph ph-download-simple"></i></button>
+        <button class="tool-btn" onclick="location.href='index.html'" title="Back Home"><i class="ph ph-house"></i></button>
+    </div>
+
+    <div class="doc-container" id="doc-content">
+        <!-- JS will populate high-quality simulated pages here -->
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const topic = params.get('topic') || 'general';
+
+        // High-end simulated content for different topics (7-8 pages worth of content)
+        const docData = {
+            'ca_jan': {
+                title: "Current Affairs | January 2026 Edition",
+                subtitle: "Strategic Briefing for UPSC Civil Services Examination",
+                pages: [
+                    { h: "National - Viksit Bharat Budget Highlights", c: "The Union Budget 2026-27 was presented with a primary focus on the 'Viksit Bharat' framework. India targets becoming a $7 Trillion economy by 2030 through massive R&D incentives and infrastructure development. The 'Gati Shakti' 2.0 initiative aims to integrate multimodal transport systems nationwide, reducing logistical costs by 4%." },
+                    { h: "International Relations - India-EU Free Trade Agreement", c: "January saw the finalization of the FTA with the European Union (EU). This milestone grants 99% market access for Indian textile, agriculture, and service exports. Security ties were also bolstered through the conclusion of shared maritime patrols in the Indian Ocean Region." },
+                    { h: "Environment - India's 2070 Net Zero Pathway", c: "The Ministry of Environment released a micro-level roadmap for heavy industry decarbonization. Incentives for green hydrogen production have been tripled to meet the 5 million metric ton target by 2029." },
+                    { h: "Science & Technology - Semiconductor Milestone", c: "India's first commercial-grade ATM fabrication unit began operations in Gujarat. This reduces dependency on imports for defense-grade electronic components by 30%." },
+                    { h: "Social Issues - Women's Participation in Labour Force", c: "New data shows female labor force participation reaching 37%, driven by digital literacy programs in rural hubs. Challenges remain in urban wage gaps which the government seeks to address via the 'Equal Pay 2026' act." },
+                    { h: "Economy - The Digital Rupee Expansion", c: "The CBDC (Central Bank Digital Currency) crossed 50 million active users. RBI announced offline transaction capabilities for rural areas to improve financial inclusion." },
+                    { h: "Polity - Delimitation Proposals", c: "A high-level committee proposed delinking the Women's Reservation Act from the Census timeline to accelerate implementation for the 2029 Lok Sabha elections." },
+                    { h: "Ethics Case Study - Strategic Autonomy vs Humanitarian Needs", c: "A detailed analysis of India's stance on regional conflicts, balancing national security interests with its role as the 'Voice of the Global South'." }
+                ]
+            },
+            'ncert_polity': {
+                title: "NCERT Comprehensive Summary | Indian Polity",
+                subtitle: "The Foundation Series: Class 6 to 12 Integrated Notes",
+                pages: [
+                    { h: "Class 6: Constitutional Governance", c: "Understanding the democratic essentials at the local level (Panchayats and Municipalities). The philosophy of decentralization." },
+                    { h: "Class 9: Democratic Politics", c: "The architecture of the Indian Constitution. Fundamental rights, directive principles, and the evolution of the Preamble." },
+                    { h: "Class 11: Indian Constitution at Work", c: "Depth analysis of Federalism, Executive, Judiciary, and Legislature. The checks and balances that preserve the republic." },
+                    { h: "Core Theme - Judicial Activism", c: "A modern synthesis of how the judiciary has expanded its scope to protect environmental and social rights through PILs." },
+                    { h: "Core Theme - Center-State Relations", c: "The fiscal and administrative dynamics between the Union and the States in a cooperative federalism framework." },
+                    { h: "Class 12: Politics in India since Independence", c: "The history of party systems, coalitional dynamics, and the rise of regional aspirations." },
+                    { h: "Synthesis - The Basic Structure Doctrine", c: "History of Kesavananda Bharati case and the limits on Parliament's amending powers." },
+                    { h: "Exam Checklist - Important Articles", c: "A curated list of 50 most relevant articles for Prelims and Mains 2026." }
+                ]
+            }
+            // Additional data can be added similarly
+        };
+
+        const currentDoc = docData[topic] || docData['ca_jan'];
+        const container = document.getElementById('doc-content');
+
+        // Render the 8 pages
+        currentDoc.pages.forEach((section, index) => {
+            const pageDiv = document.createElement('div');
+            pageDiv.className = 'page';
+            pageDiv.innerHTML = `
+                <div class="watermark">RAVINDRA IAS</div>
+                <div class="page-header">
+                    <span class="logo-small">RAVINDRA IAS ACADEMY</span>
+                    <span style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1px;">UPSC Excellence 2026</span>
+                </div>
+                ${index === 0 ? `
+                    <h1 class="doc-title">${currentDoc.title}</h1>
+                    <p class="doc-subtitle">${currentDoc.subtitle}</p>
+                ` : ''}
+                <div class="content-block">
+                    <h3 class="sub-heading">SECTION ${index + 1}: ${section.h}</h3>
+                    <p>${section.c}</p>
+                    <p style="margin-top:20px;">The UPSC Civil Services examination requires a multi-dimensional understanding of this topic. At Ravindra IAS, we emphasize the 'Connection' method—linking this static knowledge with relevant current events of the past 18 months. This ensures your answers stand out in the Mains examination through high-quality analysis and data-backed arguments.</p>
+                </div>
+                <div class="content-block" style="background:#f9fdfd; border-radius:10px; padding:20px; border: 1px solid var(--border-teal); margin-top:40px;">
+                    <h4 style="font-size:0.9rem; color:var(--primary-color);">Expert Strategy Tip</h4>
+                    <p style="font-size:0.85rem; color:var(--text-muted); font-style:italic;">"Do not memorize this word for word. Focus on the core principles and how they interact with the news. Aim to use at least one specific data point from this section in your GS Paper 2 practice answers."</p>
+                </div>
+                <div class="page-footer">
+                    Copyright © 2026 Ravindra IAS - Confidential Educational Resource | Page <span class="page-number">${index + 1}</span> of 8
+                </div>
+            `;
+            container.appendChild(pageDiv);
+        });
+    </script>
+</body>
+</html>

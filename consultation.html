@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Consultation | Ravindra IAS Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="translations.js"></script>
+    <style>
+        .consultation-card { max-width: 800px; margin: 4rem auto; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden; border: 1px solid var(--border-color); }
+        .step-progress { display: flex; background: var(--surface-2); padding: 1.5rem 2rem; border-bottom: 1px solid var(--border-color); gap: 1rem; }
+        .step-pill { flex: 1; height: 8px; border-radius: 4px; background: #e2e8f0; position: relative; transition: var(--transition); }
+        .step-pill.active { background: var(--primary-color); }
+        .step-pill.completed { background: var(--primary-light); }
+        
+        .form-container { padding: 3rem; min-height: 480px; }
+        .wizard-step { display: none; animation: slideIn 0.4s ease-out; }
+        .wizard-step.active { display: block; }
+        
+        .step-header { margin-bottom: 2rem; }
+        .step-title { font-size: 1.6rem; font-weight: 800; color: var(--secondary-color); margin-bottom: 0.5rem; }
+        .step-desc { color: var(--text-muted); font-size: 0.95rem; }
+        
+        .selection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        .selection-card { padding: 1.5rem; border: 2px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); text-align: center; }
+        .selection-card i { font-size: 2rem; color: var(--text-light); margin-bottom: 0.8rem; display: block; }
+        .selection-card:hover { border-color: var(--primary-light); background: var(--surface-2); }
+        .selection-card.selected { border-color: var(--primary-color); background: var(--surface-3); }
+        .selection-card.selected i { color: var(--primary-color); }
+        
+        .input-group { margin-bottom: 1.5rem; }
+        .input-label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .form-input { width: 100%; padding: 0.8rem 1rem; border: 1px solid var(--border-color); border-radius: var(--radius-sm); font-family: inherit; font-size: 1rem; transition: var(--transition); }
+        .form-input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px var(--border-teal); }
+        
+        .wizard-footer { padding: 2rem 3rem; background: var(--surface-2); display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); }
+        
+        @keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+        
+        .success-state { text-align: center; padding: 4rem 2rem; display: none; }
+        .success-icon { width: 80px; height: 80px; background: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 2rem; box-shadow: 0 10px 20px rgba(15, 123, 108, 0.3); }
+    </style>
+</head>
+<body class="bg-light">
+    <header class="header" id="header" style="background: white; position: relative;">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="ph ph-graduation-cap"></i></span>
+                <div class="nav-links" id="nav-links">
+                <a href="index.html" class="nav-item" data-i18n="nav-home">Home</a>
+                <a href="index.html#batches" class="nav-item" data-i18n="nav-batches">Batches</a>
+                <a href="centers.html" class="nav-item" data-i18n="nav-branches">Our Branches</a>
+            </div>
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('hi')">हिन्दी</button>
+                </div>
+                <button class="menu-toggle" id="menu-toggle"><i class="ph ph-list"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container" style="max-width: 900px;">
+        <div class="consultation-card">
+            <!-- Progress Tracker -->
+            <div class="step-progress" id="step-progress">
+                <div class="step-pill active"></div>
+                <div class="step-pill"></div>
+                <div class="step-pill"></div>
+                <div class="step-pill"></div>
+            </div>
+
+            <form id="consultation-form">
+                <div class="form-container">
+                    <!-- Step 1: Personal -->
+                    <div class="wizard-step active" id="step1">
+                        <div class="step-header">
+                            <h2 class="step-title" data-i18n="wiz-personal-title">Personal Details</h2>
+                            <p class="step-desc" data-i18n="wiz-personal-desc">Help us get to know you better. We'll use this to send your booking confirmation.</p>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" data-i18n="field-name">Full Name</label>
+                            <input type="text" class="form-input" placeholder="e.g. Rahul Sharma" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" data-i18n="field-phone">Phone Number</label>
+                            <input type="tel" class="form-input" placeholder="+91 XXXX XXX XXX" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" data-i18n="field-email">Email Address</label>
+                            <input type="email" class="form-input" placeholder="rahul@example.com" required>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Goals -->
+                    <div class="wizard-step" id="step2">
+                        <div class="step-header">
+                            <h2 class="step-title" data-i18n="wiz-goals-title">Academic Aspirations</h2>
+                            <p class="step-desc" data-i18n="wiz-goals-desc">Tell us about your UPSC journey so we can tailor the session.</p>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" data-i18n="field-year">Year of First Attempt</label>
+                            <select class="form-input">
+                                <option>UPSC 2025</option>
+                                <option>UPSC 2026</option>
+                                <option>UPSC 2027+</option>
+                            </select>
+                        </div>
+                        <label class="input-label" data-i18n="field-edu">Current Education Level</label>
+                        <div class="selection-grid">
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-student"></i> <span data-i18n="edu-undergrad">Undergraduate</span>
+                            </div>
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-briefcase"></i> <span data-i18n="edu-working">Working Professional</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Mode -->
+                    <div class="wizard-step" id="step3">
+                        <div class="step-header">
+                            <h2 class="step-title" data-i18n="wiz-mode-title">Consultation Mode</h2>
+                            <p class="step-desc" data-i18n="wiz-mode-desc">Select how you'd like to meet our experts.</p>
+                        </div>
+                        <div class="selection-grid">
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-video-camera"></i> <span data-i18n="mode-online">Online Video Call</span>
+                            </div>
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-map-pin"></i> <span data-i18n="mode-delhi">In-person (Delhi)</span>
+                            </div>
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-map-pin"></i> <span data-i18n="mode-gwalior">In-person (Gwalior)</span>
+                            </div>
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-map-pin"></i> <span data-i18n="mode-indore">In-person (Indore)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Schedule -->
+                    <div class="wizard-step" id="step4">
+                        <div class="step-header">
+                            <h2 class="step-title" data-i18n="wiz-slot-title">Pick a Slot</h2>
+                            <p class="step-desc" data-i18n="wiz-slot-desc">Choose a time that works best for your schedule.</p>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label" data-i18n="field-date">Preferred Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <label class="input-label" data-i18n="field-time">Preferred Time Slot</label>
+                        <div class="selection-grid">
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-sun"></i> <span data-i18n="time-morning">Morning (10-1PM)</span>
+                            </div>
+                            <div class="selection-card" onclick="selectCard(this)">
+                                <i class="ph ph-cloud-sun"></i> <span data-i18n="time-afternoon">Afternoon (2-5PM)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Success State -->
+                    <div class="success-state" id="success-state">
+                        <div class="success-icon"><i class="ph ph-check-bold" style="padding:18px;"></i></div>
+                        <h2 class="step-title" data-i18n="wiz-success-title">Booking Confirmed!</h2>
+                        <p class="doc-subtitle" data-i18n="wiz-success-id">Your ID: <b>#RIAS-2026-X8B</b></p>
+                        <p class="text-muted mt-4" data-i18n="wiz-success-desc">One of our senior counselors will call you within 24 hours to confirm the exact meeting link/agenda. We look forward to meeting you!</p>
+                        <button type="button" class="btn btn-primary mt-4" onclick="location.href='index.html'" data-i18n="btn-home">Back to Home</button>
+                    </div>
+
+                </div>
+
+                <div class="wizard-footer" id="wizard-footer">
+                    <button type="button" class="btn btn-outline" id="prev-btn" style="visibility: hidden;">Previous</button>
+                    <button type="button" class="btn btn-primary" id="next-btn">Next Step</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        
+        function updateProgress() {
+            const pills = document.querySelectorAll('.step-pill');
+            pills.forEach((pill, idx) => {
+                pill.classList.remove('active', 'completed');
+                if (idx < currentStep - 1) pill.classList.add('completed');
+                if (idx === currentStep - 1) pill.classList.add('active');
+            });
+        }
+
+        function selectCard(card) {
+            const parent = card.parentElement;
+            parent.querySelectorAll('.selection-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const footer = document.getElementById('wizard-footer');
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep++;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                prevBtn.style.visibility = 'visible';
+                if(currentStep === totalSteps) nextBtn.innerText = 'Confirm Booking';
+                updateProgress();
+            } else {
+                // Submit Form Simulation
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                footer.style.display = 'none';
+                document.getElementById('step-progress').style.display = 'none';
+                document.getElementById('success-state').style.display = 'block';
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                document.getElementById(`step${currentStep}`).classList.remove('active');
+                currentStep--;
+                document.getElementById(`step${currentStep}`).classList.add('active');
+                if(currentStep < totalSteps) nextBtn.innerText = 'Next Step';
+                if(currentStep === 1) prevBtn.style.visibility = 'hidden';
+                updateProgress();
+            }
+        });
+    </script>
+</body>
+</html>

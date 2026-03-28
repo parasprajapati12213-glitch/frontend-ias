@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravindra IAS Academy | UPSC Coaching</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons & FontAwesome for Footer -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="translations.js"></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header" id="header">
+        <nav class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon"><i class="ph ph-graduation-cap"></i></span>
+                <span class="logo-text">Ravindra IAS</span>
+            </a>
+            <div class="nav-links" id="nav-links">
+                <a href="#batches" class="nav-item" data-i18n="nav-batches">Batches</a>
+                <div class="nav-item dropdown">
+                    <span data-i18n="nav-material">Study Material <i class="ph ph-caret-down"></i></span>
+                    <div class="dropdown-content">
+                        <a href="current-affairs.html" data-i18n="res-ca">Current Affairs</a>
+                        <a href="ncert-summaries.html" data-i18n="res-ncert">NCERT Summaries</a>
+                        <a href="pyqs.html" data-i18n="res-pyq">PYQs (2021-2025)</a>
+                        <a href="topper-talks.html" data-i18n="res-talks">Topper Talks</a>
+                    </div>
+                </div>
+
+                <div class="nav-item dropdown">
+                    <span data-i18n="nav-upsc">UPSC Notifications <i class="ph ph-caret-down"></i></span>
+                    <div class="dropdown-content">
+                        <a href="about-upsc.html" data-i18n="nav-calendar">UPSC Calendar 2026</a>
+                        <a href="about-upsc.html" data-i18n="nav-syllabus">UPSC Syllabus</a>
+                        <a href="about-upsc.html" data-i18n="nav-exam-date">Exam Date</a>
+                    </div>
+                </div>
+
+                <a href="why-us.html" class="nav-item" data-i18n="nav-why">Why Us</a>
+                <a href="faq.html" class="nav-item" data-i18n="nav-faq">FAQ</a>
+                <a href="contact.html" class="nav-item" data-i18n="nav-contact">Contact Us</a>
+            </div>
+            <div class="nav-actions">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('hi')">हिन्दी</button>
+                </div>
+                <a href="consultation.html" class="btn btn-primary show-desktop" data-i18n="btn-consultation">Book
+                    Consultation</a>
+                <button class="menu-toggle" id="menu-toggle"><i class="ph ph-list"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Interactive Hero Section -->
+    <section class="hero reveal" id="hero-interactive">
+        <!-- 3D Background Container -->
+        <div id="particles-js"></div>
+
+        <div class="hero-container" style="position: relative; z-index: 2;">
+            <div class="hero-content">
+                <div class="badge">#1 Premium Coaching in MP</div>
+                <h1 class="hero-title" data-i18n="hero-title">Your Path to <span class="highlight">LBSNAA</span> Starts
+                    Here</h1>
+                <p class="hero-desc" data-i18n="hero-desc">Experience structured preparation with interactive pedagogy,
+                    elite faculty, and 24/7 psychological support to clear the toughest exam in the country.</p>
+                <div class="hero-cta">
+                    <a href="consultation.html" class="btn btn-primary btn-large" data-i18n="btn-hero-consult">Book Free
+                        Consultation</a>
+                    <a href="#batches" class="btn btn-outline btn-large" data-i18n="btn-hero-batches">Explore
+                        Batches</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-num">50k+</span> Aspirants</div>
+                    <div class="stat"><span class="stat-num">1,000+</span> Selections</div>
+                    <div class="stat"><span class="stat-num">4.9/5</span> Rating</div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="assets/hero_study.png" alt="UPSC Aspirant Studying">
+                <div class="floating-card top-right">🔴 Live Interactive Classes</div>
+                <div class="floating-card bottom-left">📝 Personal Mentorship</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History & Achievements -->
+    <section class="about section reveal bg-light">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="assets/classroom_bg.png" alt="Ravindra IAS History">
+                </div>
+                <div class="about-content">
+                    <h2 class="section-title">A Legacy of <span class="highlight-alt">Excellence</span></h2>
+                    <p class="section-desc">Established in the heart of Madhya Pradesh, Ravindra IAS has evolved into a
+                        premier institution for Civil Services preparation. Over the years, we have achieved a
+                        relentless track record of highest selections from the region, pioneering modern teaching
+                        methodologies and rigorous answer-writing frameworks.</p>
+                    <div class="branch-card mt-4">
+                        <h4><i class="ph-fill ph-buildings"></i> Main Branch (Headquarters)</h4>
+                        <p>Gola ka Mandir, Near Mela Ground<br>Gwalior, Madhya Pradesh<br><strong>Pincode:</strong>
+                            474005</p>
+                        <a href="centers.html" class="btn btn-outline mt-2">View All Centers</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is UPSC Section -->
+    <section class="section reveal">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Understanding the <span class="highlight">UPSC Exam</span></h2>
+                <p class="section-desc">The Union Public Service Commission (UPSC) Civil Services Examination is India's
+                    most prestigious competitive exam, recruiting for top bureaucratic positions including IAS, IPS, and
+                    IFS.</p>
+            </div>
+            <div class="upsc-grid"
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                <div>
+                    <h3>3 Rigorous Stages</h3>
+                    <ul class="about-points">
+                        <li><strong><i class="ph-fill ph-check-circle"></i> Prelims:</strong> Objective test filtering
+                            serious candidates.</li>
+                        <li><strong><i class="ph-fill ph-check-circle"></i> Mains:</strong> 9 intensive descriptive
+                            papers testing analytical depth.</li>
+                        <li><strong><i class="ph-fill ph-check-circle"></i> Interview:</strong> Personality assessment
+                            by the honorable UPSC board.</li>
+                    </ul>
+                    <a href="about-upsc.html" class="btn btn-primary mt-2">Read Detailed Syllabus</a>
+                </div>
+                <div>
+                    <img src="assets/success_books.png" alt="Students studying in classroom"
+                        style="width: 100%; border-radius: 12px; box-shadow: var(--shadow-lg);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Batches Section -->
+    <section id="batches" class="courses section bg-dark text-white reveal">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title text-white">Our Dedicated <span class="highlight-gold">Batches</span></h2>
+                <p class="section-desc fade-text">Focused programs targeting specific phases of the Civil Services
+                    Journey.</p>
+            </div>
+            <div class="course-grid">
+                <!-- Foundation -->
+                <div class="course-card dark-card">
+                    <div class="card-badge">Most Popular</div>
+                    <div class="course-info">
+                        <h3 class="text-white">Foundation Batch 2026-27</h3>
+                        <p class="course-target">Prelims + Mains Comprehensive</p>
+                        <ul class="course-features">
+                            <li><i class="ph ph-calendar"></i> 14 Months Duration</li>
+                            <li><i class="ph ph-video-camera"></i> Live & Recorded Classes</li>
+                        </ul>
+                        <div class="course-price">
+                            <span class="current-price text-white">₹65,000</span>
+                        </div>
+                        <a href="batch-foundation.html" class="btn btn-primary btn-full">View Details</a>
+                    </div>
+                </div>
+                <!-- Prelims -->
+                <div class="course-card dark-card">
+                    <div class="course-info">
+                        <h3 class="text-white">Prelims Crash Course 2026</h3>
+                        <p class="course-target">Intensive MCQ Focus</p>
+                        <ul class="course-features">
+                            <li><i class="ph ph-calendar"></i> 4 Months Duration</li>
+                            <li><i class="ph ph-exam"></i> 60+ Mock Tests</li>
+                        </ul>
+                        <div class="course-price">
+                            <span class="current-price text-white">₹18,000</span>
+                        </div>
+                        <a href="batch-prelims.html" class="btn btn-primary btn-full">View Details</a>
+                    </div>
+                </div>
+                <!-- Mains -->
+                <div class="course-card dark-card">
+                    <div class="course-info">
+                        <h3 class="text-white">Mains Answer Writing</h3>
+                        <p class="course-target">Score Maximizer Program</p>
+                        <ul class="course-features">
+                            <li><i class="ph ph-pencil-line"></i> Daily Evaluation</li>
+                            <li><i class="ph ph-books"></i> GS1-GS4 Focus</li>
+                        </ul>
+                        <div class="course-price">
+                            <span class="current-price text-white">₹22,000</span>
+                        </div>
+                        <a href="batch-mains.html" class="btn btn-primary btn-full">View Details</a>
+                    </div>
+                </div>
+                <!-- Interview -->
+                <div class="course-card dark-card">
+                    <div class="course-info">
+                        <h3 class="text-white">Interview Guidance Round</h3>
+                        <p class="course-target">Personality Enhancement</p>
+                        <ul class="course-features">
+                            <li><i class="ph ph-users"></i> Ex-Bureaucrat Mock Panels</li>
+                            <li><i class="ph ph-video"></i> Video Analytics Feedback</li>
+                        </ul>
+                        <div class="course-price">
+                            <span class="current-price text-white">₹5,000</span>
+                        </div>
+                        <a href="batch-interview.html" class="btn btn-primary btn-full">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us / Features -->
+    <section id="features" class="features section reveal">
+        <div class="container">
+            <div class="section-header center reveal">
+                <h2 class="section-title" data-i18n="section-why-title">Why Choose Us</h2>
+                <p class="section-subtitle" data-i18n="why-desc">A legacy of trust and results.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="icon-box"><i class="ph-fill ph-brain"></i></div>
+                    <h3>Psychological & Emotional Support</h3>
+                    <p>UPSC is a marathon. We provide dedicated mental wellness counselors to ensure you stay resilient
+                        and focused through the arduous preparation cycle.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="ph-fill ph-crosshair"></i></div>
+                    <h3>Hyper-Personalized Strategy</h3>
+                    <p>No two aspirants are the same. Our AI-driven performance tracking combined with 1-on-1 mentorship
+                        crafts a roadmap tailored exactly to your strengths.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="ph-fill ph-cube"></i></div>
+                    <h3>Interactive 3D Pedagogy</h3>
+                    <p>Move beyond static blackboards. We utilize immersive visualizations and digital mind-mapping to
+                        make complex geographic and historical concepts impossible to forget.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="ph-fill ph-chalkboard-teacher"></i></div>
+                    <h3>Bureaucrat-Led Masterclasses</h3>
+                    <p>Learn the mindset of an officer from actual officers. Regular in-person seminars with recently
+                        selected candidates give you unparalleled insider perspectives.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="ph-fill ph-pencil-simple-line"></i></div>
+                    <h3>Real-Time Answer Evaluation</h3>
+                    <p>Don't wait weeks for feedback. Our dedicated Mains evaluation cells process your written answers
+                        within 24 hours with precise actionable critiques.</p>
+                </div>
+                <div class="feature-item">
+                    <div class="icon-box"><i class="ph-fill ph-book-open-text"></i></div>
+                    <h3>Curated Micro-Notes</h3>
+                    <p>We distill thousands of pages of textbooks into concise, high-yield infographics and micro-notes,
+                        completely eliminating information overload.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Resources Section -->
+    <section id="resources" class="resources section bg-light reveal">
+        <div class="container">
+            <div class="section-header center reveal">
+                <h2 class="section-title" data-i18n="section-resources-title">Free Study Resources</h2>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card reveal">
+                    <div class="resource-icon bg-blue"><i class="ph ph-newspaper"></i></div>
+                    <h3 data-i18n="res-ca">Current Affairs</h3>
+                    <p>Daily News & Analysis</p>
+                    <a href="current-affairs.html" class="btn btn-outline mt-4">View All</a>
+                </div>
+                <div class="resource-card reveal">
+                    <div class="resource-icon bg-orange"><i class="ph ph-book-open"></i></div>
+                    <h3 data-i18n="res-ncert">NCERT Summary</h3>
+                    <p>Foundation Essentials</p>
+                    <a href="ncert-summaries.html" class="btn btn-outline mt-4">Browse Gist</a>
+                </div>
+                <div class="resource-card reveal">
+                    <div class="resource-icon bg-green"><i class="ph ph-files"></i></div>
+                    <h3 data-i18n="res-pyq">PYQs</h3>
+                    <p>Past 10 Year Papers</p>
+                    <a href="pyqs.html" class="btn btn-outline mt-4">Download</a>
+                </div>
+                <div class="resource-card reveal">
+                    <div class="resource-icon bg-purple"><i class="ph ph-microphone-stage"></i></div>
+                    <h3 data-i18n="res-talks">Topper Talks</h3>
+                    <p>Ranker's Strategy</p>
+                    <a href="topper-talks.html" class="btn btn-outline mt-4">Watch Talks</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results / 10 Toppers -->
+    <section id="toppers" class="results section reveal">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Our <span class="highlight">Wall of Fame</span></h2>
+                <p class="section-desc">10 out of hundreds of our successful candidates. Proudly guiding the future
+                    bureaucrats of India.</p>
+            </div>
+
+            <div class="toppers-container" style="grid-template-columns: repeat(5, 1fr); margin-bottom: 3rem;">
+                <!-- 10 Mock Toppers -->
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 09</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150');">
+                    </div>
+                    <h4 class="topper-name">Priya S.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 14</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150');">
+                    </div>
+                    <h4 class="topper-name">Rahul M.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 22</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150');">
+                    </div>
+                    <h4 class="topper-name">Anjali R.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 38</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150');">
+                    </div>
+                    <h4 class="topper-name">Vikram Y.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 48</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150');">
+                    </div>
+                    <h4 class="topper-name">Sneha K.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 55</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150');">
+                    </div>
+                    <h4 class="topper-name">Arjun P.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 62</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=150');">
+                    </div>
+                    <h4 class="topper-name">Meera T.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 74</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1528892952291-009c663ce843?w=150');">
+                    </div>
+                    <h4 class="topper-name">Karan L.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 89</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150');">
+                    </div>
+                    <h4 class="topper-name">Neha B.</h4>
+                </div>
+                <div class="topper-card bg-light border-card">
+                    <div class="topper-rank">AIR 95</div>
+                    <div class="topper-avatar"
+                        style="background-image: url('https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?w=150');">
+                    </div>
+                    <h4 class="topper-name">Rohan D.</h4>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="toppers.html" class="btn btn-primary btn-large">View All Toppers</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coaching Locations -->
+    <section class="locations section bg-light reveal">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Our Presence <span class="highlight">Across India</span></h2>
+                <p class="section-desc">Join Ravindra IAS at a center near you.</p>
+            </div>
+            <div class="location-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <!-- Location 1 -->
+                <div class="location-card" onclick="window.location.href='centers.html'"
+                    style="cursor: pointer; background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition);">
+                    <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=800&auto=format&fit=crop"
+                        style="width: 100%; height: 180px; object-fit: cover;">
+                    <div style="padding: 1.5rem; text-align: center;">
+                        <h3 class="highlight">Delhi (Mukherjee Nagar)</h3>
+                        <p class="fade-text mt-2">View Center Information <i class="ph ph-arrow-right"></i></p>
+                    </div>
+                </div>
+                <!-- Location 2 -->
+                <div class="location-card" onclick="window.location.href='centers.html'"
+                    style="cursor: pointer; background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition);">
+                    <img src="https://images.unsplash.com/photo-1584985223707-88f5a6b09bd7?w=800&auto=format&fit=crop"
+                        style="width: 100%; height: 180px; object-fit: cover;">
+                    <div style="padding: 1.5rem; text-align: center;">
+                        <h3 class="highlight">Gwalior (Mela Ground)</h3>
+                        <p class="fade-text mt-2">View Head Branch Information <i class="ph ph-arrow-right"></i></p>
+                    </div>
+                </div>
+                <!-- Location 3 -->
+                <div class="location-card" onclick="window.location.href='centers.html'"
+                    style="cursor: pointer; background: white; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); transition: var(--transition);">
+                    <img src="https://images.unsplash.com/photo-1565507963212-04e330be4b46?w=800&auto=format&fit=crop"
+                        style="width: 100%; height: 180px; object-fit: cover;">
+                    <div style="padding: 1.5rem; text-align: center;">
+                        <h3 class="highlight">Indore (Bhawarkua)</h3>
+                        <p class="fade-text mt-2">View Center Information <i class="ph ph-arrow-right"></i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW CUSTOM FOOTER (Deep dark blue, 4 columns, Social SVGs) -->
+    <footer class="footer-custom">
+        <div class="container">
+            <div class="footer-row-grid">
+
+                <!-- Col 1 -->
+                <div class="footer-col">
+                    <h3 class="footer-heading" data-i18n="footer-about">About Ravindra IAS</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="why-us.html" data-i18n="nav-why">About Us</a></li>
+                        <li><a href="contact.html">Grievance Redressal</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Terms and Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="faq.html">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading" data-i18n="footer-info">Information</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="upsc-calendar.html" data-i18n="nav-calendar">UPSC Notification 2026</a></li>
+                        <li><a href="upsc-syllabus.html" data-i18n="nav-syllabus">UPSC Syllabus</a></li>
+                        <li><a href="upsc-syllabus.html">UPSC Exam Pattern</a></li>
+                        <li><a href="#">IAS Salary</a></li>
+                        <li><a href="#">UPSC Age Limit</a></li>
+                        <li><a href="upsc-calendar.html">UPSC Calendar 2026</a></li>
+                        <li><a href="batch-interview.html">UPSC Interview</a></li>
+                        <li><a href="upsc-syllabus.html">UPSC Optional Subjects List</a></li>
+                        <li><a href="upsc-syllabus.html">Selection Process</a></li>
+                        <li><a href="upsc-syllabus.html">CSAT Syllabus</a></li>
+                        <li><a href="upsc-books.html">Books</a></li>
+                        <li><a href="upsc-pyq.html">Previous Year Papers</a></li>
+                        <li><a href="upsc-cutoff.html">Final Result 2025</a></li>
+                        <li><a href="upsc-cutoff.html">Cut Off</a></li>
+                        <li><a href="index.html#resources">Current Affairs</a></li>
+                        <li><a href="upsc-pyq.html">Prelims Answer Key</a></li>
+                        <li><a href="#">Admit Card</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3 -->
+                <div class="footer-col">
+                    <h3 class="footer-heading">Courses</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="batch-foundation.html">GS Foundation Courses</a></li>
+                        <li><a href="batch-mains.html">UPSC Mentorship Program 2027</a></li>
+                        <li><a href="batch-foundation.html">UPSC Online Coaching</a></li>
+                        <li><a href="#resources">UPSC Study Material</a></li>
+                        <li><a href="batch-prelims.html">UPSC Prelims Test Series 2026</a></li>
+                        <li><a href="batch-prelims.html">CSAT Coaching</a></li>
+                        <li><a href="batch-mains.html">UPSC Mains Test Series 2026</a></li>
+                        <li><a href="batch-mains.html">UPSC Optional Test Series</a></li>
+                        <li><a href="batch-interview.html">Interview Guidance Program IGP</a></li>
+                        <li><a href="batch-prelims.html">Current Affairs Course</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4 -->
+                <div class="footer-col">
+                    <h3 class="footer-heading">Connect on Social Media</h3>
+                    <div class="social-row">
+                        <a href="#" class="social-icon sv-yt"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="social-icon sv-fb"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon sv-ig"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon sv-tg"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="social-icon sv-qa"><i class="fa-brands fa-quora"></i></a>
+                        <a href="#" class="social-icon sv-wa"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+
+                    <div class="mt-4">
+                        <p style="color: #9ca3af; font-size: 0.9rem;">&copy; 2026 Ravindra IAS. All rights reserved.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Particles.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
